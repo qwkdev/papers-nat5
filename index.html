@@ -497,7 +497,7 @@ dialog {
 			width: 100vw;
 			height: max-content;
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(470px, 100%), 1fr));
 			gap: calc(1 * var(--u));
 			padding: 0 calc(1.5 * var(--u));
 			box-sizing: border-box;
@@ -765,7 +765,17 @@ dialog {
 </div>
 
 	<script>
-		const exams = [["maths", "14 May, 2026"], ["media", "20 May, 2026"], ["dm", "20 May, 2026"], ["sociology", "02 Jun, 2026"], ["canto", "31 May, 2026"], ["rmps", "27 Apr, 2026"], ["mody", "26 May, 2026"], ["psychology", "27 May, 2026"], ["english", "10 May, 2026"], ["philosophy", "01 Jun, 2026"], ["italian", "02 Jun, 2026"], ["classics", "28 May, 2026"], ["chem", "21 May, 2026"], ["business", "13 May, 2026"], ["dance", "17 May, 2026"], ["esol", "24 May, 2026"], ["graphics", "05 May, 2026"], ["engineering", "28 May, 2026"], ["economics", "11 May, 2026"], ["art", "24 May, 2026"], ["history", "19 May, 2026"], ["geo", "06 May, 2026"], ["foodtech", "01 Jun, 2026"], ["apps", "26 Apr, 2026"], ["latin", "01 Jun, 2026"], ["physics", "04 May, 2026"], ["french", "18 May, 2026"], ["bio", "12 May, 2026"], ["german", "30 Apr, 2026"], ["admin", "27 Apr, 2026"], ["musictech", "13 May, 2026"], ["computing", "27 May, 2026"], ["drama", "05 May, 2026"], ["music", "11 May, 2026"], ["spanish", "25 May, 2026"], ["accounting", "28 May, 2026"]];
+		const exams = [ ["maths", "14 May, 2027"], ["media", "20 May, 2027"], ["dm", "20 May, 2027"], ["sociology", "02 Jun, 2027"], ["canto", "31 May, 2027"], ["rmps", "27 Apr, 2027"], ["mody", "26 May, 2027"], ["psychology", "27 May, 2027"], ["english", "10 May, 2027"], ["philosophy", "01 Jun, 2027"], ["italian", "02 Jun, 2027"], ["classics", "28 May, 2027"], ["chem", "21 May, 2027"], ["business", "13 May, 2027"], ["dance", "17 May, 2027"], ["esol", "24 May, 2027"], ["graphics", "05 May, 2027"], ["engineering", "28 May, 2027"], ["economics", "11 May, 2027"], ["art", "24 May, 2027"], ["history", "19 May, 2027"], ["geo", "06 May, 2027"], ["foodtech", "01 Jun, 2027"], ["apps", "26 Apr, 2027"], ["latin", "01 Jun, 2027"], ["physics", "04 May, 2027"], ["french", "18 May, 2027"], ["bio", "12 May, 2027"], ["german", "30 Apr, 2027"], ["admin", "27 Apr, 2027"], ["musictech", "13 May, 2027"], ["computing", "27 May, 2027"], ["drama", "05 May, 2027"], ["music", "11 May, 2027"], ["spanish", "25 May, 2027"], ["accounting", "28 May, 2027"] ];
+
+		function ordinal(day) {
+			if (day > 3 && day < 21) return `${day}th`;
+			switch (day % 10) {
+				case 1: return `${day}st`;
+				case 2: return `${day}nd`;
+				case 3: return `${day}rd`;
+				default: return `${day}th`;
+			}
+		}
 
 		const current = new Date();
 		current.setHours(0, 0, 0, 0);
@@ -779,7 +789,7 @@ dialog {
 			else if (days === 0) datestr = 'Today';
 			else if (days === 1) datestr = 'Tomorrow';
 			else if (days < 7) datestr = target.toLocaleDateString('en-GB', { weekday: 'long' });
-			else datestr = target.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' });
+			else datestr = ordinal(target.getDate()) + ' ' + target.toLocaleDateString('en-GB', { month: 'short' });
 
 			const ele = document.getElementById(exam[0]);
 			ele.innerHTML = [datestr, ele.innerHTML].filter(i=>i).join(' &nbsp;&bullet;&nbsp; ');
